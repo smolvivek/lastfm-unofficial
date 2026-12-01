@@ -6,6 +6,12 @@ Zero dependencies. About 150 lines. Node 18+, Vercel, Cloudflare Workers, Deno a
 > **Not affiliated with Last.fm.** This project is not made, endorsed or supported by Last.fm or its owners.
 > "Last.fm" is a trademark of its owner and is used here only to say what this works with.
 
+> **Status, 2 December 2026 (please read):** the parser is verified against live Last.fm profile pages, including one that was
+> scrobbling at the time. **Fetching from a server is not.** The first request from a Vercel serverless function was answered
+> with `HTTP 406` (this library throws `HttpError` with `status: 406`), even though the same page loads fine in a browser.
+> This library identifies itself honestly and does not pretend to be a browser, so it will not get past that. It may work from
+> other hosts or networks, or later. Test from your own host before relying on it, and tell me what you see in an issue.
+
 ## Why this exists
 
 On 1 December 2026 Last.fm began requiring a paid **Pro** subscription for the owner of an API key. Every free key now gets:
@@ -63,7 +69,7 @@ Everything throws `LastfmUnofficialError` with a stable `code`: `InvalidUser`, `
 - **It may be against Last.fm's Terms of Service.** I am not a lawyer and this is not legal advice. Last.fm's `robots.txt` does not disallow `/user/` pages for generic crawlers, but that is not the same as permission. Read their terms and decide for yourself. You are responsible for how you use this.
 - **Be polite.** It is built to be small on purpose: public profiles only, first page only, no login, no pagination, a built-in cache. Do not use it to bulk-collect other people's data, and do not turn the cache off.
 - **Public profiles only.** A private profile returns `ParseError`.
-- **Server-side only.** Last.fm may block datacenter traffic (`Blocked`). Handle it and fall back gracefully.
+- **Last.fm may refuse server requests** (`Blocked`, or `HttpError` with `status: 406`, see Status above). This library will not disguise itself to get around that. Handle the error and fall back gracefully.
 - **Best practice:** try the official API first when you have a working Pro key, and use this only as the fallback.
 
 ## Tests
