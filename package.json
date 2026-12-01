@@ -1,0 +1,15 @@
+{
+  "name": "lastfm-unofficial",
+  "version": "0.1.0",
+  "description": "Unofficial, key-less client for a public Last.fm profile's now playing and recent tracks. Not affiliated with Last.fm.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": ["index.js", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["lastfm", "last.fm", "now-playing", "scrobbles", "unofficial"],
+  "author": "Vivek Mangipudi",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/smolvivek/lastfm-unofficial.git" }
+}
